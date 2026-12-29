@@ -27,30 +27,6 @@ const mark = () => {
 addEventListener('scroll', mark, { passive: true });
 mark();
 
-/* the air from the duct changes the title and its text */
-const hero = document.querySelector('.hero');
-const swaps = [...hero.querySelectorAll('.swap')];
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let now = 0;
-  const change = () => {
-    const next = (now + 1) % swaps[0].children.length;
-    swaps.forEach((s) => {
-      [...s.children].forEach((c) => c.classList.remove('off', 'in'));
-      s.children[now].classList.replace('on', 'off');
-      s.children[next].classList.add('on', 'in');
-    });
-    now = next;
-    setTimeout(blow, 5200);
-  };
-  const blow = () => {
-    const away = document.hidden || hero.getBoundingClientRect().bottom < 120;
-    const reading = matchMedia('(hover: hover)').matches && hero.querySelector('.hero-copy').matches(':hover');
-    if (away || reading) { setTimeout(blow, 1000); return; }
-    if (!window.ductBlow || !window.ductBlow(swaps[0], change)) change();
-  };
-  setTimeout(blow, 3200);
-}
-
 /* photos open one after the other when the section is reached */
 const grid = document.querySelector('.shots');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -92,3 +68,16 @@ document.querySelector('.ask').addEventListener('submit', (e) => {
   const text = ['مرحباً، أرغب بطلب عرض سعر لمشروع دكت.', `نوع المشروع: ${data.get('kind')}`, place && `الموقع: ${place}`].filter(Boolean).join('\n');
   window.open(`${e.target.action}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
+
+/* Keep the duct's animated air gust while the headline stays fixed. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const hero = document.querySelector('.hero');
+  const title = document.getElementById('hero-title');
+  const blow = () => {
+    if (!document.hidden && hero.getBoundingClientRect().bottom > 120) {
+      window.ductBlow?.(title, () => {});
+    }
+    setTimeout(blow, 7500);
+  };
+  setTimeout(blow, 3200);
+}
