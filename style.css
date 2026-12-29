@@ -293,3 +293,11 @@ main { padding-top: var(--nav-height); }
 @media (max-width: 760px) {
   .hero-spot { height: 88%; align-self: center; transform: none; }
 }
+
+/* Center the curved caption close beneath the duct. */
+.hero-spot { transform: translateY(-8%); }
+.engineer-mark { left: 46%; bottom: -8%; }
+@media (max-width: 760px) {
+  .hero-spot { transform: none; }
+  .engineer-mark { bottom: -5%; }
+}
