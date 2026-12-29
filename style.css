@@ -239,7 +239,7 @@ main { padding-top: var(--nav-height); }
 }
 .hero-copy { max-width: none; gap: clamp(18px, 1.7vw, 36px); }
 .hero .title {
-  font-size: clamp(2.8rem, 4.25vw, 6rem);
+  font-size: clamp(2.3rem, 3.7vw, 5.3rem);
   line-height: 1.28;
   font-weight: 700;
   text-wrap: balance;
@@ -272,7 +272,7 @@ main { padding-top: var(--nav-height); }
 .services { padding-top: clamp(64px, 6.1vw, 132px); }
 .services h2 { font-size: clamp(1.5rem, 2.5vw, 3.4rem); }
 @media (max-width: 1000px) {
-  .hero .title { font-size: clamp(2.3rem, 4.7vw, 3.2rem); }
+  .hero .title { font-size: clamp(1.9rem, 4.1vw, 2.6rem); }
   .hero-in { grid-template-columns: 48% 52%; }
   .engineer-mark { width: 65%; }
 }

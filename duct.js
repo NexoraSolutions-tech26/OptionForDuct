@@ -2,6 +2,7 @@
 (() => {
   const hero = document.querySelector('.hero');
   const spot = document.querySelector('.hero-spot');
+  const caption = document.querySelector('.engineer-mark');
   const canvas = document.querySelector('.hero-duct');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -177,7 +178,9 @@ void main(){
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     const a = hero.getBoundingClientRect(); const b = spot.getBoundingClientRect();
     const scale = Math.min(b.width / 4.1, b.height / 4.15);
-    const x = b.left - a.left + b.width * 0.46; const y = b.top - a.top + b.height * 0.5;
+    /* the standing part of the pipe is 0.67 left of the model's centre: keep it over the middle of the caption */
+    const m = caption.getBoundingClientRect();
+    const x = m.left - a.left + m.width / 2 + scale * 0.67; const y = b.top - a.top + b.height * 0.5;
     gl.viewport(0, 0, cw, ch);
     gl.uniform2f(u.uCenter, x * quality, (h - y) * quality);
     gl.uniform1f(u.uScale, scale * quality);
