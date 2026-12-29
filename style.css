@@ -301,3 +301,5 @@ main { padding-top: var(--nav-height); }
   .hero-spot { transform: none; }
   .engineer-mark { bottom: -5%; }
 }
+
+.engineer-mark { left: 43%; }
